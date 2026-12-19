@@ -10,7 +10,7 @@ specifically.
 
 ## API
 * `read_ini(filename)`: Takes a filename and returns a table containing the
-items in the specified .INI file, otherwise returns
+items in the specified .INI file on success, otherwise returns
 `fail, <ERROR MESSAGE>, <ERROR CODE>`
 
 Possible errors:
