@@ -27,9 +27,12 @@ ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ]]
 
-function read_ini(filename)
+if lua_ini then return end
+
+lua_ini = {}
+function lua_ini.read_ini(filename)
     if not filename then
-        return fail, "Filename not specified"
+        return fail, "Filename not specified", 1
     end
 
     local fobj = assert(io.open(filename, "r"))
@@ -86,7 +89,7 @@ function read_ini(filename)
                     goto continue_line
                 end
                 if character == '\n' then
-                    return fail, "Section identifier at line "..line.." not terminated with ']'", 1
+                    return fail, "Section identifier at line "..line.." not terminated with ']'", 2
                 end
             end
 
@@ -99,7 +102,7 @@ function read_ini(filename)
             -- Got key (hopefully), now get value
             if character == '=' then
                 if key == "" then
-                    return fail, "No name specified for the key at line "..line, 2
+                    return fail, "No name specified for the key at line "..line, 3
                 end
                 is_value = true
                 key = key:sub(1, #key-1)
@@ -121,11 +124,11 @@ function read_ini(filename)
                     value = value:sub(2, #value-1)
                 elseif (value:sub(1, 1) == '"' and value:sub(#value) ~= '"') or
                        (value:sub(1, 1) ~= '"' and value:sub(#value) == '"') then
-                    return fail, "Value of key '"..key.."' has unbalanced quotation marks", 3
+                    return fail, "Value of key '"..key.."' has unbalanced quotation marks", 4
                 end
 
                 if not is_value then
-                    return fail, "Key '"..key.."' at line '"..line.."' not defined", 4
+                    return fail, "Key '"..key.."' at line '"..line.."' not defined", 5
                 elseif section_name == "" then
                     result[key] = value
                 else
@@ -143,3 +146,5 @@ function read_ini(filename)
 
     return result
 end
+
+return lua_ini

@@ -14,10 +14,11 @@ items in the specified .INI file, otherwise returns
 `fail, <ERROR MESSAGE>, <ERROR CODE>`
 
 Possible errors:
-* `"Section identifier at line <LINE> not terminated with ']'"`, error code `1`
-* `"No name specified for the key at line <LINE>"`, error code `2`
-* `"Value of key 'KEY' has unbalanced quotation marks"`, error code `3`
-* `"Key '<KEY>' at line '<LINE>' not defined"`, error code `4`
+* `"Filename not specified"`, error code `1`
+* `"Section identifier at line <LINE> not terminated with ']'"`, error code `2`
+* `"No name specified for the key at line <LINE>"`, error code `3`
+* `"Value of key 'KEY' has unbalanced quotation marks"`, error code `4`
+* `"Key '<KEY>' at line '<LINE>' not defined"`, error code `5`
 
 ## Todo
 * Add writing support
